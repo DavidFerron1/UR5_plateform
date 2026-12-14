@@ -73,7 +73,7 @@ uv --version
 
 ### 2. Récupérer le fichier `.whl`
 
-sur la page GitHub du dépôt, ouvrir le dossier UV python project contenant le fichier `<NOM_DU_PAQUET>-<VERSION>-py3-none-any.whl`, cliquer dessus, puis sur **Download raw file**.
+sur la page GitHub du dépôt, ouvrir le dossier **dist** contenant le fichier `ur5_plateform-0.1.0-py3-none-any.whl`, cliquer dessus, puis sur **Download raw file**.
 
 
 ### 3. Installer le programme
@@ -81,7 +81,7 @@ sur la page GitHub du dépôt, ouvrir le dossier UV python project contenant le 
 Depuis le dossier contenant le `.whl` :
 
 ```bash
-uv tool install ./ur5_plateform-0.1.0-py3-none-any-py3-none-any.whl
+uv tool install .\ur5_plateform-0.1.0-py3-none-any.whl
 ```
 
 uv crée un environnement isolé et installe toutes les dépendances (PyQt6, ur_rtde, numpy, scipy, pyqtgraph, etc.).
