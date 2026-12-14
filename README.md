@@ -91,7 +91,7 @@ uv crée un environnement isolé et installe toutes les dépendances (PyQt6, ur_
 ## Lancer le programme
 
 ```bash
-<uv run --python 3.12 ur5-plateform>
+uv run --python 3.12 ur5-plateform
 ```
 
 Si la commande n'est pas reconnue, exécuter une fois `uv tool update-shell`, puis rouvrir le terminal.
