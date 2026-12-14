@@ -42,10 +42,8 @@ Configurer l'ordinateur sur le même sous-réseau que les appareils, par exemple
 
 | Appareil  | Adresse IP                | Port |
 |-----------|---------------------------|------|
-| UR5       | `192.168.88.24` *(à adapter)* | 30004 (RTDE) |
-| Loadcell  | `<IP_LOADCELL>`           | 4008 |
-
-> Adapter ces valeurs à votre installation.
+| UR5       | `192.168.88.24` | 30004 (RTDE) |
+| Loadcell  | `192.168.88.108`           | 4008 |
 
 ---
 
@@ -73,7 +71,7 @@ uv --version
 
 ### 2. Récupérer le fichier `.whl`
 
-sur la page GitHub du dépôt, ouvrir le dossier **dist** contenant le fichier `ur5_plateform-0.1.0-py3-none-any.whl`, cliquer dessus, puis sur **Download raw file**.
+sur la page GitHub du dépôt, télécharger le fichier `ur5_plateform-0.1.0-py3-none-any.whl` dans votre dossier de travail.
 
 
 ### 3. Installer le programme
@@ -99,7 +97,7 @@ Si la commande n'est pas reconnue, exécuter une fois `uv tool update-shell`, pu
 **Alternative sans installation permanente** (environnement temporaire) :
 
 ```bash
-uvx --from ./<NOM_DU_PAQUET>-<VERSION>-py3-none-any.whl <NOM_DE_LA_COMMANDE>
+uvx --from ./ur5_plateform-0.1.0-py3-none-any.whl ur5-plateform
 ```
 
 ---
