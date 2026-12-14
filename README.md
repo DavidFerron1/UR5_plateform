@@ -10,7 +10,7 @@ Interface Python (PyQt6) pour piloter un robot **UR5** et acquérir les efforts 
 
 ---
 
-## ⚠️ Consignes de sécurité (à lire avant de lancer)
+## Consignes de sécurité (à lire avant de lancer)
 
 - **Une personne doit superviser le robot en continu** pendant toute opération. Ne jamais le laisser fonctionner sans surveillance.
 - Garder la main sur l'**arrêt d'urgence** du teach pendant (UR) en tout temps.
