@@ -1,70 +1,153 @@
-# UR5 Platform
+# Robot UR5 en soufflerie : interface de mesure
 
-Application de contrôle du robot UR5 et d'acquisition de données pour les mesures aérodynamiques et les analyses d'inertie.
+Interface Python (PyQt6) pour piloter un robot **UR5** et acquérir les efforts d'une **loadcell SRI** 6 axes lors d'essais en soufflerie. Le logiciel permet de :
 
-## 1. Prérequis
+- contrôler le robot via RTDE (`ur_rtde`) : connexion, jog, suivi de trajectoire ;
+- lire la loadcell en direct et compenser la gravité selon l'orientation ;
+- mesurer la matrice d'inertie et le centre de masse d'un objet ;
+- réaliser des balayages d'orientation en soufflerie et calculer les coefficients aérodynamiques (CX, CY, CZ, Cl, Cm, Cn, CL, CD) ;
+- afficher les résultats sous forme de graphiques.
 
-Le seul logiciel à installer manuellement est **uv**. Il permet de gérer Python, les dépendances et l'environnement d'exécution du projet.
+---
 
-### Installation de uv
+## ⚠️ Consignes de sécurité (à lire avant de lancer)
 
-Ouvrir PowerShell et exécuter :
+- **Une personne doit superviser le robot en continu** pendant toute opération. Ne jamais le laisser fonctionner sans surveillance.
+- Garder la main sur l'**arrêt d'urgence** du teach pendant (UR) en tout temps.
+- La vitesse du robot est limitée à **250 mm/s**. Ne pas modifier cette limite sans validation.
+- Dégager la zone autour du robot et de la soufflerie avant chaque séquence : personne dans le rayon d'action du bras.
+- Vérifier que l'objet (avion, maquette) est **solidement fixé** au bout de la loadcell (visserie serrée, Loctite bleu si nécessaire).
+- Faire un premier essai à basse vitesse pour valider la trajectoire avant toute mesure à pleine vitesse.
+- Ne jamais démarrer la soufflerie tant que la trajectoire du robot n'a pas été validée à vide.
+
+---
+
+## Prérequis
+
+### Matériel
+
+- Robot UR5, **External Control** / contrôle à distance activé
+- Loadcell SRI (connexion TCP/IP directe)
+- Ordinateur relié au robot et à la loadcell par un **switch Ethernet**
+- Soufflerie
+
+### Logiciel
+
+- Windows, macOS ou Linux
+- [**uv**](https://docs.astral.sh/uv/) (gestionnaire Python). Il télécharge lui-même la bonne version de Python et crée l'environnement : il n'est pas nécessaire d'installer Python au préalable.
+
+### Réseau
+
+Configurer l'ordinateur sur le même sous-réseau que les appareils, par exemple `192.168.88.xx`. Vérifier avec un `ping` que le robot et la loadcell répondent.
+
+| Appareil  | Adresse IP                | Port |
+|-----------|---------------------------|------|
+| UR5       | `192.168.88.24` *(à adapter)* | 30004 (RTDE) |
+| Loadcell  | `<IP_LOADCELL>`           | 4008 |
+
+> Adapter ces valeurs à votre installation.
+
+---
+
+## Installation
+
+### 1. Installer uv
+
+**Windows (PowerShell)** :
 
 ```powershell
 powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 ```
 
-Fermer et rouvrir PowerShell après l'installation.
+**macOS / Linux** :
 
-Vérifier que uv est correctement installé :
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
 
-```powershell
+Fermer puis rouvrir le terminal, puis vérifier :
+
+```bash
 uv --version
 ```
 
-**Aucune installation manuelle de Python n'est nécessaire.** uv téléchargera automatiquement Python 3.12 lorsque requis.
+### 2. Récupérer le fichier `.whl`
 
-## 2. Télécharger le projet
+sur la page GitHub du dépôt, ouvrir le dossier UV python project contenant le fichier `<NOM_DU_PAQUET>-<VERSION>-py3-none-any.whl`, cliquer dessus, puis sur **Download raw file**.
 
-Télécharger le fichier `.whl` fourni avec le projet dans python UV project.
 
-Exemple :
+### 3. Installer le programme
 
-```text
-ur5_plateform-0.1.0-py3-none-any.whl
+Depuis le dossier contenant le `.whl` :
+
+```bash
+uv tool install ./ur5_plateform-0.1.0-py3-none-any-py3-none-any.whl
 ```
 
-Placer le fichier dans un dossier de travail, par exemple :
+uv crée un environnement isolé et installe toutes les dépendances (PyQt6, ur_rtde, numpy, scipy, pyqtgraph, etc.).
 
-```text
-C:\UR5-Platform\
-    ur5_plateform-0.1.0-py3-none-any.whl
+---
+
+## Lancer le programme
+
+```bash
+<uv run --python 3.12 ur5-plateform>
 ```
 
-## 3. Installer le projet
+Si la commande n'est pas reconnue, exécuter une fois `uv tool update-shell`, puis rouvrir le terminal.
 
-Se déplacer dans le dossier contenant le fichier `.whl` :
+**Alternative sans installation permanente** (environnement temporaire) :
 
-```powershell
-cd C:\UR5-Platform
+```bash
+uvx --from ./<NOM_DU_PAQUET>-<VERSION>-py3-none-any.whl <NOM_DE_LA_COMMANDE>
 ```
 
-Installer le package et ses dépendances :
+---
 
-```powershell
-uv pip install --python 3.12 ur5_plateform-0.1.0-py3-none-any.whl
+## Utilisation rapide
+
+1. **Connexion** : entrer l'IP du robot et se connecter (RTDE).
+2. **Loadcell** : connecter la capteur, vérifier les valeurs à vide.
+3. **Calibration** : lancer la compensation de gravité (sans objet, puis avec l'objet fixé).
+4. **Mesure** : choisir le type de mesure (inertie ou aérodynamique), régler les paramètres (délai entre les mesures, plage d'angle, nombre d'intervalles) et démarrer.
+5. **Analyse** : charger le CSV obtenu dans la page d'analyse pour générer les graphiques.
+
+> Compléter cette section avec les noms exacts des pages et boutons de l'interface.
+
+---
+
+## Mise à jour
+
+Télécharger la nouvelle version du `.whl`, puis :
+
+```bash
+uv tool install --force ./<NOM_DU_PAQUET>-<NOUVELLE_VERSION>-py3-none-any.whl
 ```
 
-Les bibliothèques nécessaires au fonctionnement de l'application seront installées automatiquement.
+## Désinstallation
 
-## 5. Lancer l'application
-
-Une fois l'installation terminée, exécuter :
-
-```powershell
-uv run python src/ur5_plateform/main.py
+```bash
+uv tool uninstall <NOM_DU_PAQUET>
 ```
 
-L'interface graphique de contrôle du UR5 devrait alors s'ouvrir.
+---
 
-**Note :** Cette procédure est prévue pour Windows et Python 3.12. Une connexion Internet est nécessaire lors de la première installation afin de télécharger Python et les dépendances. L'ordinateur doit également avoir accès au réseau du robot UR5 pour permettre le contrôle et l'acquisition de données.
+## Dépannage
+
+| Problème | Piste de solution |
+|----------|-------------------|
+| `uv` introuvable | Rouvrir le terminal après l'installation |
+| Commande introuvable après installation | `uv tool update-shell`, puis rouvrir le terminal |
+| Impossible de se connecter au robot | Vérifier le câble, l'IP de l'ordinateur (même sous-réseau), le `ping`, et que le robot est en mode distant |
+| Erreur RTDE « End of file » | Redémarrer le programme et se reconnecter |
+| Aucune donnée de la loadcell | Vérifier l'IP, le port et que le capteur est sous tension |
+
+---
+
+## Auteur
+
+`<David Ferron>`, stagiaire en génie robotique, 3IT, Université de Sherbrooke.
+
+## Licence
+
+`<À préciser>`
