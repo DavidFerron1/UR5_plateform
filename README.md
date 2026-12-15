@@ -21,8 +21,6 @@ Interface Python (PyQt6) pour piloter un robot **UR5** et acquérir les efforts 
 
 ## Consignes de sécurité
 
-> À lire avant toute mise sous tension du robot.
-
 - Repérer le **bouton d'arrêt d'urgence** avant la mise en marche et le garder à portée de main.
 - **Superviser le robot en continu** dès qu'il est sous tension.
 - Rester **hors de portée du bras** pendant ses mouvements.
@@ -62,7 +60,7 @@ uv --version
 
 sur la page GitHub du dépôt, cliquer sur le fichier `ur5_plateform-0.1.0-py3-none-any.whl`, puis sur **Download raw file**.
 
-> Ne pas renommer le fichier. Le nom d'un `.whl` suit un format strict, et un nom modifié (par exemple avec `-py3-none-any` en double) fait échouer l'installation.
+> Ne pas renommer le fichier.
 
 ### 3. Installer le programme
 
@@ -100,13 +98,13 @@ L'ordinateur doit être sur le même sous-réseau que le robot et la loadcell (`
 
 | Paramètre | Valeur |
 |-----------|--------|
-| Adresse IP de l'ordinateur | `192.168.88.15` |
+| Adresse IP de l'ordinateur | `192.168.88.xx` |
 | Masque de sous-réseau | `255.255.255.0` |
 | Adresse IP du robot UR5 | `192.168.88.24` |
 | Adresse IP de la loadcell | `192.168.88.108` |
 
 Sous Windows :
-
+ Voir tutoriel pour modifier l'adresse IP : https://support.sasktel.com/app/answers/detail/a_id/26465/~/setting-up-static-ip-in-windows-10-and-11
 1. Ouvrir le **Panneau de configuration**.
 2. Aller dans **Réseau et Internet**, puis **Centre Réseau et partage**.
 3. Cliquer sur la connexion **Ethernet**.
