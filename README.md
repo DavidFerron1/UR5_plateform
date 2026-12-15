@@ -219,15 +219,117 @@ Le fichier CSV enregistré peut être traité dans la page **Processing**.
 3. Appuyer sur le bouton <kbd>Analyse d'inertie</kbd>.
 4. Les données serons enregistrées dans le même dossier que le fichier sélectionné.
 
-#### Étape 4 : Interprétation des résultats 
+#### Étape 4 : interprétation des résultats
 
+Les fichiers suivants sont enregistrés dans le même dossier que le CSV traité :
 
+- `*_inertie_resultats.txt` : résumé numérique de l'identification (matrice d'inertie, moments et axes principaux, R², RMSE, rang et conditionnement) ;
+- `*_inertie_matrice.png` : la matrice d'inertie au centre de masse, exprimée dans le repère du TCP, avec les moments principaux et les indicateurs de qualité ;
+- `*_inertie_mesure_vs_modele.png` : moments mesurés (filtrés) comparés aux moments prédits par le modèle, pour Mx, My et Mz ;
+- `*_inertie_brut_vs_filtre.png` : moments bruts et filtrés de la loadcell pendant toute la mesure ;
+- `*_inertie_cinematique.png` : vitesses et accélérations angulaires du TCP ;
+- `*_inertie_vitesses_lineaires.png` : vitesses linéaires du TCP.
 
+**1. Vérifier que la mesure est exploitable**
+
+- Dans `inertie_cinematique`, on doit voir une série d'oscillations successives autour de chacun des trois axes (X, Y puis Z), avec des vitesses et accélérations suffisantes pour exciter l'inertie.
+- Dans `inertie_vitesses_lineaires`, les vitesses doivent rester faibles hors du déplacement initial. Un mouvement linéaire important pendant les rotations indique que le centre de rotation n'est pas le bon.
+- Dans `inertie_brut_vs_filtre`, le signal filtré doit suivre la tendance du signal brut. Le bruit est normal, mais les moments doivent ressortir clairement pendant les oscillations. Si ce n'est pas le cas, refaire la mesure avec une vitesse et une accélération plus élevées.
+
+**2. Vérifier la qualité de l'identification**
+
+- **R² et RMSE** (par axe Mx, My, Mz) : indiquent à quel point le modèle reproduit les moments mesurés. Le critère habituel est un R² supérieur à 0,75 pour chaque axe. Il est possible que le R² soit mauvais pour un axes en particulier car l'inertie généré n'était pas suffisament élevé pour la précision de la loadcell. Dans ce cas, les autres valeurs d'inertie (autre axes de rotation) sont quand même utilisable si le R² est suffisament élevé.
+- **Rang et conditionnement** : le rang doit être complet (6/6) et le conditionnement proche de 1. Sinon, les mouvements n'excitent pas assez tous les axes.
+- **Avertissement « matrice non définie positive »** : une vraie matrice d'inertie a des moments principaux tous positifs. Si cet avertissement apparaît, les résultats ne sont pas physiquement valides. Vérifier le signe des moments, le retard entre la loadcell et le robot, et la calibration.
+
+**3. Interpréter les résultats**
+
+- **Matrice d'inertie** : elle est exprimée au centre de masse, dans le repère du TCP. Les termes diagonaux sont les moments d'inertie autour de chaque axe et les termes hors diagonale sont les produits d'inertie. Ces derniers sont proches de zéro si l'objet est symétrique par rapport aux axes.
+- **Moments et axes principaux** : ils donnent l'inertie dans l'orientation où la matrice est diagonale. Les axes principaux indiquent dans quelle direction l'objet tourne le plus facilement ou le plus difficilement.
+- **Mesure vs modèle** : le modèle (pointillés) doit suivre la mesure sur les trois axes. Attention à l'échelle en Y : un axe dont les moments sont très petits peut sembler mal ajusté sans que l'erreur soit importante en valeur absolue. Comparer avec le RMSE.
+
+> **Attention** : la mesure n'est valide que si l'objet et sa fixation sont ceux de la calibration. Si l'un des deux change, refaire la calibration avant de mesurer.
 ### Mesures de tangage, de lacet et de roulis
 
+Cette procédure sert à mesurer les forces et moments aérodynamiques statiques en fonction de l'angle d'attaque α (tangage), de l'angle de dérapage β (lacet) et de l'angle de roulis φ. Le robot positionne le modèle par paliers et la loadcell enregistre les efforts à chaque palier.
 
+#### Conditions de départ
 
-> Procédure à compléter.
+- Le guide de démarrage a été suivi **en entier**.
+- L'objet mesuré est celui qui a servi à la calibration. Si l'objet ou sa fixation change, **refaire la calibration**.
+- La zone autour du bras est dégagée et l'arrêt d'urgence est à portée de main.
+- La vitesse de la soufflerie est stabilisée et notée (elle est requise pour le calcul des coefficients).
+
+#### Étape 1 : vérifier la trajectoire
+
+1. Soufflerie **arrêtée**
+2. Configurer les paramètres de la mesure :
+   - **Plage d'angle** : angle minimal et angle maximal (ex. de -20° à 20° par défault) ;
+   - **Intervalles d'angle entre les paliers** : nombre de paliers entre ces deux angles ;
+3. Lancer la mesure désiré en appuyant sur le bon bouton selon la mesure désirée (tangage, lacet ou roulis) et surveiller **toute** la trajectoire. Ni le robot ni le modèle ne doivent entrer en contact avec quoi que ce soit. En cas de risque de contact, appuyer sur l'arrêt d'urgence.
+
+Ne passer à l'étape suivante que si la trajectoire complète s'est déroulée sans problème.
+
+#### Étape 2 : prise de mesure
+
+1. Appuyer sur **Enregistrer CSV**, en bas à gauche de l'écran, puis choisir un dossier et nommer le fichier.
+2. Démarrer la soufflerie et attendre que la vitesse soit stable.
+3. Lancer la mesure avec les mêmes paramètres qu'à l'étape 1.
+4. Surveiller le robot et le modèle pendant toute la mesure.
+5. Une fois la mesure terminée, **arrêter l'enregistrement**, puis arrêter la soufflerie.
+
+Répéter les étapes 1 à 2 pour chaque type de mesure (tangage, lacet, roulis).
+
+#### Étape 3 : traitement
+
+1. Ouvrir la page **Processing**.
+2. Sélectionner le fichier enregistré avec le bouton <kbd>Parcourir...</kbd> en haut à droite.
+3. modifier les paramètres de l'essai (vitesse du vent, masse volumique de l'air, surface, corde et envergure de référence), car ils influencent directement les coefficients. Vérifier qu'ils correspondent à l'essai réalisé.
+4. Appuyer sur le bouton <kbd>Analyse aérodynamique</kbd>.
+5. Les graphiques sont enregistrés dans le même dossier que le fichier sélectionné.
+
+#### Étape 4 : interprétation des résultats
+
+Les fichiers suivants sont enregistrés dans le même dossier que le CSV traité :
+
+- `*_paliers.csv` : une ligne par palier (angles atteints, vitesse, forces et moments, coefficients et leur écart-type sur le palier) ;
+- `*_matrice_aero.csv` : terme constant et pente en α de chaque coefficient (CX, CY, CZ, Cl, Cm, Cn), obtenus par régression linéaire ;
+- `*_matrice_aero_incertitude.csv` : incertitude (± 1σ) associée à chacune de ces valeurs ;
+- `*_aero_tableau_regression.png` : tableau récapitulatif de la régression, avec le R² de chaque coefficient ;
+- `*_aero_longitudinal.png` : figure longitudinale (CL, CD, polaire CL–CD et Cm en fonction de α) ;
+- `*_aero_loadcell_brut_vs_filtre.png` : signaux bruts et filtrés (Butterworth) de la loadcell pendant toute la mesure.
+
+**1. Vérifier les signaux de la loadcell**
+
+Commencer par `aero_loadcell_brut_vs_filtre`. Le signal filtré doit suivre la tendance du signal brut sans la déformer. 
+
+**2. Vérifier la qualité de la régression**
+
+Consulter `aero_tableau_regression` (ou `matrice_aero.csv` et `matrice_aero_incertitude.csv`). Le R² indique à quel point une droite représente le coefficient sur toute la plage d'angles. Contrairement à l'analyse d'inertie, il n'y a pas de seuil unique : il faut le lire avec l'ordre de grandeur du coefficient.
+
+**3. Interpréter la figure longitudinale(tangage) ou latérale(lacet)**
+
+La figure générée dépend du type de mesure. Chaque graphique présente un coefficient en fonction de l'angle balayé, avec les points mesurés, une courbe d'ajustement et la pente annotée.
+
+**Figure longitudinale (tangage, en fonction de α)**
+
+- **Portance (CL)** : coefficient de portance, avec sa pente CLα. La pente théorique de la ligne portante est tracée en pointillé pour comparaison.
+- **Traînée (CD)** : coefficient de traînée, ajusté par une parabole CD = a·α² + b·α + c. L'angle de traînée minimale est indiqué.
+- **Polaire (CL–CD)** : CL en fonction de CD, chaque point correspondant à un angle α. Elle sert à évaluer la finesse du modèle.
+- **Moment de tangage (Cm)** : coefficient de moment de tangage, avec sa pente Cmα. Le signe de cette pente indique si le modèle est stable ou instable en tangage.
+
+**Figure latérale (lacet, en fonction de β)**
+
+- Même principe que la figure longitudinale, mais avec les coefficients latéraux (force latérale CY, moment de roulis Cl et moment de lacet Cn) en fonction de l'angle de dérapage β. Leurs pentes indiquent la stabilité latérale du modèle.
+
+**À retenir pour les deux figures**
+
+- Les barres d'erreur représentent l'écart-type des mesures sur chaque palier.
+- Les incertitudes indiquées (±) sont celles de la régression (1σ).
+
+**4. Lire les incertitudes**
+
+Les ± des figures et du tableau sont les incertitudes de la régression (1σ). Elles ne comprennent pas l'incertitude propre à la loadcell (hystérésis et non-linéarité de 0,5 % de la plage). Pour comparer deux essais, les différences doivent dépasser ces incertitudes pour être jugées significatives.
 
 ---
 
