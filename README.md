@@ -104,7 +104,7 @@ L'ordinateur doit être sur le même sous-réseau que le robot et la loadcell (`
 | Adresse IP de la loadcell | `192.168.88.108` |
 
 Sous Windows :
- Voir tutoriel pour modifier l'adresse IP : https://support.sasktel.com/app/answers/detail/a_id/26465/~/setting-up-static-ip-in-windows-10-and-11
+Voir tutoriel pour modifier l'adresse IP : https://support.sasktel.com/app/answers/detail/a_id/26465/~/setting-up-static-ip-in-windows-10-and-11 
 1. Ouvrir le **Panneau de configuration**.
 2. Aller dans **Réseau et Internet**, puis **Centre Réseau et partage**.
 3. Cliquer sur la connexion **Ethernet**.
