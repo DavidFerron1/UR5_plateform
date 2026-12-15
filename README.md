@@ -69,6 +69,18 @@ Depuis le dossier qui contient le `.whl` ouvrir un terminal et exécuter la comm
 ```bash
 uv tool install ./ur5_plateform-0.1.0-py3-none-any.whl
 ```
+si vous avez cette erreur lors du téléchargement :
+```bash
+DCMAKE_BUILD_TYPE=Release'] returned non-zero exit status 1.
+ 
+hint: `ur-rtde` (v1.6.6) was included because `ur5-plateform` (v0.1.0) depends on `ur-rtde`
+ 
+hint: Build failures usually indicate a problem with the package or the build environment
+```
+Essayer cette commande à la place : 
+```bash
+uv tool install --python 3.12 ./ur5_plateform-0.1.0-py3-none-any.whl
+```
 
 uv crée un environnement isolé et installe toutes les dépendances.
 
@@ -120,7 +132,7 @@ Sous Windows :
 ### 3. Démarrage du UR5
 
 1. Appuyer sur le bouton d'alimentation du teach pendant et attendre la fin de l'allumage.
-2. Appuyer sur le bouton en bas à gauche de l'écran, puis terminer l'initialisation du robot.
+2. Appuyer sur le bouton en bas à gauche de l'écran, puis terminer l'initialisation du robot en appuyant sur **ON** et puis sur **START**.
 3. Dans un terminal, vérifier la communication :
 
    ```bash
