@@ -101,6 +101,55 @@ uvx --from ./ur5_plateform-0.1.0-py3-none-any.whl <NOM_DE_LA_COMMANDE>
 
 ---
 
+## Description de l'interface graphique
+
+L'interface graphique se décompose en six pages : **Connexion**, **Jog**, **Loadcell**, **Teach TCP**, **Trajectory** et **Processing**.
+
+Voici une description détaillée de ce que chaque page permet de faire.
+
+---
+
+### Connexion
+
+La page de connexion sert uniquement à entrer l'adresse IP du robot et à s'y connecter en appuyant sur le bouton **Se connecter**.
+
+<img width="956" height="535" alt="image" src="https://github.com/user-attachments/assets/1f68ce5d-4972-4646-af16-317558b8cd00" />
+
+> **Note :** Si la connexion avec le robot est perdue, vous serez automatiquement redirigé vers cette page afin de tenter de vous reconnecter.
+
+---
+
+### Jog
+
+La page Jog permet de contrôler le robot et de visualiser sa position dans l'espace.
+
+<img width="662" height="361" alt="image" src="https://github.com/user-attachments/assets/c79515b3-7dc4-4ef0-8954-2cab777ddbca" />
+
+1. Accéder à la page Connexion
+2. Accéder à la page Jog
+3. Accéder à la page Loadcell
+4. Accéder à la page Teach TCP
+5. Accéder à la page Trajectory
+6. Accéder à la page Processing
+7. **Sélection du TCP** : permet de choisir le Tool Center Point (TCP) utilisé par le robot. C'est le point autour duquel le robot se déplace, et la position de référence affichée dans la section *Lecture live*.
+8. **Choix du repère** : permet de choisir le repère de déplacement du point de référence. Vous pouvez sélectionner le repère de base du robot (fixe) ou le repère TCP (qui se déplace avec l'outil).
+9. **Mode de déplacement** : permet de contrôler le robot en mode position (par intervalle de distance) ou en mode vitesse (le robot accélère jusqu'à atteindre la vitesse cible).
+10. **Home** : fait aller le robot à sa position Home.
+11. **Vitesses** : permet d'ajuster la vitesse cible pour les mouvements linéaires (vitesse du TCP) ainsi que la vitesse maximale des articulations (mouvements en joint).
+12. **Onglet TCP** : permet de contrôler le robot par rapport à son TCP.
+13. **Onglet Joint** : permet de contrôler chacune des articulations du robot individuellement.
+14. **Onglet FreeHand** : permet de déplacer les articulations du robot directement à la main. Une fois le mode activé, n'oubliez pas de rappuyer sur le bouton pour y mettre fin lorsque vous avez terminé.
+15. **Onglet Go To** : permet de contrôler le bras en position. Le robot positionne son TCP au point entré en `x, y, z, rx, ry, rz`.
+    - Le bouton **Capturer la pose actuelle** permet de récupérer la position courante du robot.
+    - Appuyez sur **Go To** pour déplacer le robot vers le point entré.
+    - Les distances sont en **mètres** et les rotations en **radians**.
+16. **Bouton de commande** : permet de contrôler le robot selon l'onglet sélectionné (TCP ou Joint).
+17. **Angles des joints** : affiche la position angulaire de chaque joint du robot par rapport à sa limite physique.
+18. **Position du TCP** : affiche en direct la position du TCP ainsi que son orientation (en radians).
+19. **Orientation relative du TCP** : affiche l'orientation du TCP (en degrés) par rapport à un point de référence prédéfini.
+    - Le bouton **Tarer** permet de modifier ce point de référence.
+    - Le bouton **Réinitialiser** permet de revenir au point de référence d'origine.
+
 ## Guide de démarrage de la plateforme
 
 Suivre ces étapes dans l'ordre à chaque session.
