@@ -150,6 +150,29 @@ La page Jog permet de contrôler le robot et de visualiser sa position dans l'es
     - Le bouton **Tarer** permet de modifier ce point de référence.
     - Le bouton **Réinitialiser** permet de revenir au point de référence d'origine.
 
+### Loadcell
+
+Cette page permet de visualiser les forces et moments, de calibrer la loadcell, d'exécuter des séquences de mesures automatisées (inertie, tangage, roulis et lacet) et d'enregistrer les données.
+
+<img width="661" height="366" alt="Page Loadcell" src="https://github.com/user-attachments/assets/d56dacad-fc1a-421c-a43c-c6d748b3704c" />
+
+1. **Connexion** : bouton de connexion à la loadcell.
+2. **Données en direct** : affiche les valeurs chiffrées des forces et moments en temps réel.
+3. **Enregistrement haute fréquence** : enregistre les valeurs à haute fréquence (environ 300 Hz). Sinon, la fréquence est d'environ 80 Hz.
+4. **Filtre passe-bas** : applique un filtre passe-bas sur l'affichage des données uniquement, et non sur l'enregistrement.
+5. **Calibration** : lance la calibration de la loadcell.
+6. **Paramètres de la loadcell** : ouvre une page de paramètres qui permet de :
+    - appliquer manuellement un décalage de force ou de moment sur la loadcell en entrant des valeurs de forces et moments ;
+    - afficher la position du centre de masse identifié lors de la calibration ;
+    - changer le point de référence des forces et moments (affichés et enregistrés) : vous pouvez sélectionner l'origine de la loadcell, le centre de masse ou un point personnalisé.
+7. **Inertie** : lance une séquence de mouvement pour mesurer l'inertie.
+8. **Tangage** : lance une séquence de mouvement pour effectuer une mesure de tangage.
+9. **Roulis** : lance une séquence de mouvement pour effectuer une mesure de roulis.
+10. **Lacet** : lance une séquence de mouvement pour effectuer une mesure de lacet.
+11. **Paramètres des séquences** : permet d'ajuster l'angle de départ et l'angle d'arrivée des mesures de tangage, de lacet et de roulis, ainsi que l'intervalle d'incrémentation. Appuyez sur **Apply** pour prendre en compte les modifications.
+12. **Enregistrement CSV** : permet d'enregistrer les données dans un fichier CSV. Démarrez l'enregistrement avant les mesures, puis rappuyez sur le bouton pour l'arrêter.
+> **Important :** démarrez toujours l'enregistrement des données avant de lancer une séquence. Pour les mesures de tangage, de roulis et de lacet, démarrez également la soufflerie.
+13. **Graphique en direct** : permet d'afficher les données en temps réel sous forme de graphique. Vous pouvez afficher ou masquer chaque courbe à l'aide des cases à cocher situées à gauche, dans l'onglet **Live data**.
 ## Guide de démarrage de la plateforme
 
 Suivre ces étapes dans l'ordre à chaque session.
