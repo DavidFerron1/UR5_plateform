@@ -268,7 +268,8 @@ Les fichiers suivants sont enregistrés dans le même dossier que le CSV traité
 - **Moments et axes principaux** : ils donnent l'inertie dans l'orientation où la matrice est diagonale. Les axes principaux indiquent dans quelle direction l'objet tourne le plus facilement ou le plus difficilement.
 - **Mesure vs modèle** : le modèle (pointillés) doit suivre la mesure sur les trois axes. Attention à l'échelle en Y : un axe dont les moments sont très petits peut sembler mal ajusté sans que l'erreur soit importante en valeur absolue. Comparer avec le RMSE.
 
-> **Attention** : la mesure n'est valide que si l'objet et sa fixation sont ceux de la calibration. Si l'un des deux change, refaire la calibration avant de mesurer.
+**Attention** : la mesure n'est valide que si l'objet et sa fixation sont ceux de la calibration. Si l'un des deux change, refaire la calibration avant de mesurer.
+
 ### Mesures de tangage, de lacet et de roulis
 
 Cette procédure sert à mesurer les forces et moments aérodynamiques statiques en fonction de l'angle d'attaque α (tangage), de l'angle de dérapage β (lacet) et de l'angle de roulis φ. Le robot positionne le modèle par paliers et la loadcell enregistre les efforts à chaque palier.
@@ -352,6 +353,18 @@ La figure générée dépend du type de mesure. Chaque graphique présente un co
 Les ± des figures et du tableau sont les incertitudes de la régression (1σ). Elles ne comprennent pas l'incertitude propre à la loadcell (hystérésis et non-linéarité de 0,5 % de la plage). Pour comparer deux essais, les différences doivent dépasser ces incertitudes pour être jugées significatives.
 
 ---
+
+## Traitement des mesures
+
+Accéder à la page **Processing** afin de filtrer et de traiter les données enregistrées.
+
+1. Sélectionner le fichier de mesures à traiter à l'aide du bouton <kbd>Parcourir...</kbd>.
+
+2. Si vous souhaitez uniquement obtenir un fichier contenant les données filtrées, cliquer sur le bouton <kbd>Mesures Loadcell</kbd>. Le fichier CSV contenant les mesures filtrées sera automatiquement enregistré dans le même dossier que le fichier original.
+
+3. Si vous avez effectué une prise de mesures automatisée d'inertie ou de tangage/lacet, consulter l'étape 3 des sections suivant :
+   - [Mesures de tangage, de lacet et de roulis](#mesures-de-tangage-de-lacet-et-de-roulis)
+   - [Mesure d'inertie](#mesure-dinertie)
 
 ## Mise à jour et désinstallation
 
