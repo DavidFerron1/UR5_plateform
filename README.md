@@ -12,11 +12,12 @@ Interface Python (PyQt6) pour piloter un robot **UR5** et acquérir les forces e
 
 1. [Consignes de sécurité](#consignes-de-sécurité)
 2. [Installation du logiciel](#installation-du-logiciel)
-3. [Guide de démarrage de la plateforme](#guide-de-démarrage-de-la-plateforme)
-4. [Prise de mesures](#prise-de-mesures)
-5. [Traitement des mesures](#traitement-des-mesures)
-6. [Mise à jour et désinstallation](#mise-à-jour-et-désinstallation)
-7. [Dépannage](#dépannage)
+3. [Description de l'interface graphique](#description-de-l'interface-graphique)
+4. [Guide de démarrage de la plateforme](#guide-de-démarrage-de-la-plateforme)
+5. [Prise de mesures](#prise-de-mesures)
+6. [Traitement des mesures](#traitement-des-mesures)
+7. [Mise à jour et désinstallation](#mise-à-jour-et-désinstallation)
+8. [Dépannage](#dépannage)
 
 ---
 
@@ -107,8 +108,6 @@ L'interface graphique se décompose en six pages : **Connexion**, **Jog**, **Loa
 
 Voici une description détaillée de ce que chaque page permet de faire.
 
----
-
 ### Connexion
 
 La page de connexion sert uniquement à entrer l'adresse IP du robot et à s'y connecter en appuyant sur le bouton **Se connecter**.
@@ -117,7 +116,6 @@ La page de connexion sert uniquement à entrer l'adresse IP du robot et à s'y c
 
 > **Note :** Si la connexion avec le robot est perdue, vous serez automatiquement redirigé vers cette page afin de tenter de vous reconnecter.
 
----
 
 ### Jog
 
@@ -173,6 +171,9 @@ Cette page permet de visualiser les forces et moments, de calibrer la loadcell, 
 12. **Enregistrement CSV** : permet d'enregistrer les données dans un fichier CSV. Démarrez l'enregistrement avant les mesures, puis rappuyez sur le bouton pour l'arrêter.
 > **Important :** démarrez toujours l'enregistrement des données avant de lancer une séquence. Pour les mesures de tangage, de roulis et de lacet, démarrez également la soufflerie.
 13. **Graphique en direct** : permet d'afficher les données en temps réel sous forme de graphique. Vous pouvez afficher ou masquer chaque courbe à l'aide des cases à cocher situées à gauche, dans l'onglet **Live data**.
+
+---
+
 ## Guide de démarrage de la plateforme
 
 Suivre ces étapes dans l'ordre à chaque session.
