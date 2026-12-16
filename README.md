@@ -1,6 +1,6 @@
 # Plateforme de mesures robotisée : UR5 en soufflerie
 
-Interface Python (PyQt6) pour piloter un robot **UR5** et acquérir les efforts d'une **loadcell** 6 axes lors d'essais en soufflerie. Le logiciel permet de :
+Interface Python (PyQt6) pour piloter un robot **UR5** et acquérir les forces et moments d'une **loadcell** 6 axes lors d'essais en soufflerie. Le logiciel permet de :
 
 - contrôler le robot via RTDE (`ur_rtde`) : connexion, jog, suivi de trajectoire ;
 - lire la loadcell en direct et compenser la gravité selon l'orientation ;
