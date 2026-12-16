@@ -12,7 +12,7 @@ Interface Python (PyQt6) pour piloter un robot **UR5** et acquérir les forces e
 
 1. [Consignes de sécurité](#consignes-de-sécurité)
 2. [Installation du logiciel](#installation-du-logiciel)
-3. [Description de l'interface graphique](#description-de-l'interface-graphique)
+3. [Description de l'interface graphique](#description-de-linterface-graphique)
 4. [Guide de démarrage de la plateforme](#guide-de-démarrage-de-la-plateforme)
 5. [Prise de mesures](#prise-de-mesures)
 6. [Traitement des mesures](#traitement-des-mesures)
