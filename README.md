@@ -143,7 +143,9 @@ Sous Windows :
 ### 3.1. Mettre le robot en mode Remote s'il ne l'est pas déjà
  
 Tant que le robot n'est pas en mode **Remote Control**, l'application ne peut pas le piloter : la connexion échoue ou les commandes de mouvement sont refusées.
- 
+ Voici à quoi l'interface ressemble lorsque le robot est en mode Remot Control : 
+ <img width="1000" height="600" alt="IMG_20261215_131434304" src="https://github.com/user-attachments/assets/2302cda8-2777-495b-987a-f92d98f00cf2" />
+
 1. Sur le teach pendant, ouvrir le menu (☰, en haut à droite) puis **Paramètres** → **Système** → **Remote Control**, et cliquer sur **Activer** (à faire une seule fois, l'option reste activée).
 2. Revenir à l'écran principal, puis cliquer sur l'**icône de profil en haut à droite** et choisir **Remote Control** (au lieu de *Local*).
 3. Vérifier que l'indicateur en haut à droite affiche bien **Remote Control** avant de lancer l'application.
@@ -185,6 +187,12 @@ Le robot bouge pendant la calibration. Le modèle ne doit **pas** être install�
 ## Prise de mesures
 
 Une fois la calibration terminée, le système est prêt pour les mesures : inertie, tangage, lacet et roulis.
+ 
+Les valeurs enregistrées par le fichier CSV sont selon le référentiel de base du robot :
+
+ <img width="281" height="373" alt="image" src="https://github.com/user-attachments/assets/ea0ca33f-a012-415e-923b-d267ac0b2642" />
+
+Le référentiel du TCP est aligné avec celui de la loadcell. Il est situé automatiquement au centre de masse après la calibration et est rotationné de +pi/2 autour de Z (Y à ggauche, X avant et Z Haut). 
 
 ### Enregistrement des données
 Avant chaque prise de mesures, il est important d'enregistrer les données :
