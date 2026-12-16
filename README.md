@@ -14,8 +14,9 @@ Interface Python (PyQt6) pour piloter un robot **UR5** et acquérir les efforts 
 2. [Installation du logiciel](#installation-du-logiciel)
 3. [Guide de démarrage de la plateforme](#guide-de-démarrage-de-la-plateforme)
 4. [Prise de mesures](#prise-de-mesures)
-5. [Mise à jour et désinstallation](#mise-à-jour-et-désinstallation)
-6. [Dépannage](#dépannage)
+5. [Traitement des mesures](#traitement-des-mesures)
+6. [Mise à jour et désinstallation](#mise-à-jour-et-désinstallation)
+7. [Dépannage](#dépannage)
 
 ---
 
