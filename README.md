@@ -292,7 +292,10 @@ Sous Windows :
 
 1. Appuyer sur le bouton d'alimentation du teach pendant et attendre la fin de l'allumage.
 2. Appuyer sur le bouton en bas à gauche de l'écran, puis terminer l'initialisation du robot en appuyant sur **ON** et puis sur **START**.
-3. Dans un terminal, vérifier la communication :
+
+Voici à quoi doit ressemblé l'interface une fois le robot correctement démarré :
+
+4. Dans un terminal, vérifier la communication :
 
    ```bash
    ping 192.168.88.24
