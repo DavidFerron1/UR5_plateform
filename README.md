@@ -293,7 +293,7 @@ Sous Windows :
 1. Appuyer sur le bouton d'alimentation du teach pendant et attendre la fin de l'allumage.
 2. Appuyer sur le bouton en bas à gauche de l'écran, puis terminer l'initialisation du robot en appuyant sur **ON** et puis sur **START**.
 
-Voici à quoi doit ressemblé l'interface une fois le robot correctement démarré :
+Voici l'interface une fois le robot correctement démarré :
 <p align="center">
 <img width="1000" alt="Interface du robot en mode Remote Control" src="Photo/Démarrage_robot.jpg" />
 </p>
@@ -308,7 +308,7 @@ Voici à quoi doit ressemblé l'interface une fois le robot correctement démarr
 ### 3.1. Mettre le robot en mode Remote s'il ne l'est pas déjà
  
 Tant que le robot n'est pas en mode **Remote Control**, l'application ne peut pas le piloter : la connexion échoue ou les commandes de mouvement sont refusées.
- Voici à quoi l'interface ressemble lorsque le robot est en mode Remot Control : 
+ Voici l'interface lorsque le robot est en mode Remot Control : 
 <p align="center">
 <img width="1000" alt="Interface du robot en mode Remote Control" src="Photo/Remote_Control.jpg" />
 </p>
