@@ -136,7 +136,9 @@ Voici une description détaillée de ce que chaque page permet de faire.
 
 La page de connexion sert uniquement à entrer l'adresse IP du robot et à s'y connecter en appuyant sur le bouton **Se connecter**.
 
+<p align="center">
 <img width="956" alt="Page Connexion" src="Photo/Connexion.png" />
+</p>
 
 > **Note :** Si la connexion avec le robot est perdue, vous serez automatiquement redirigé vers cette page afin de tenter de vous reconnecter.
 
@@ -145,7 +147,9 @@ La page de connexion sert uniquement à entrer l'adresse IP du robot et à s'y c
 
 La page Jog permet de contrôler le robot et de visualiser sa position dans l'espace.
 
-<img width="662" height="361" alt="image" src="https://github.com/user-attachments/assets/c79515b3-7dc4-4ef0-8954-2cab777ddbca" />
+<p align="center">
+<img width="662" alt="Page Jog" src="Photo/Jog.png" />
+</p>
 
 1. Accéder à la page Connexion
 2. Accéder à la page Jog
@@ -176,7 +180,9 @@ La page Jog permet de contrôler le robot et de visualiser sa position dans l'es
 
 Cette page permet de visualiser les forces et moments, de calibrer la loadcell, d'exécuter des séquences de mesures automatisées (inertie, tangage, roulis et lacet) et d'enregistrer les données.
 
-<img width="661" height="366" alt="Page Loadcell" src="https://github.com/user-attachments/assets/d56dacad-fc1a-421c-a43c-c6d748b3704c" />
+<p align="center">
+<img width="661" alt="Page Loadcell" src="Photo/Loadcell.png" />
+</p>
 
 1. **Connexion** : bouton de connexion à la loadcell.
 2. **Données en direct** : affiche les valeurs chiffrées des forces et moments en temps réel.
@@ -200,7 +206,10 @@ Cette page permet de visualiser les forces et moments, de calibrer la loadcell, 
 
 Cette page permet d'ajouter un nouveau TCP en entrant manuellement sa position `x, y, z` et son orientation `rx, ry, rz`. Le nouveau point est un décalage par rapport au TCP par défaut du robot, qui correspond au bout de l'effecteur.
 
-<img width="663" height="371" alt="Page Teach TCP" src="https://github.com/user-attachments/assets/0244d721-05b5-40c0-b27c-0f6a469b03b1" />
+<p align="center">
+<img width="663" alt="Page Teach TCP" src="Photo/Teach%20TCP.png" />
+</p>
+
 
 1. **Saisie du TCP** : permet d'entrer la position `x, y, z` et l'orientation `rx, ry, rz` du nouveau TCP. Le décalage est défini par rapport au repère TCP par défaut du robot, situé au centre de l'effecteur.
 2. **Ajouter** : ajoute le TCP entré au point 1.
@@ -211,7 +220,9 @@ Cette page permet d'ajouter un nouveau TCP en entrant manuellement sa position `
 
 Cette page permet d'enregistrer des points et de naviguer le robot entre ceux-ci.
 
-<img width="661" height="376" alt="Page Trajectory" src="https://github.com/user-attachments/assets/867fe262-dff0-40b8-b42f-86510b420424" />
+<p align="center">
+<img width="661" alt="Page Trajectory" src="Photo/Trajectory.png" />
+</p>
 
 1. **Ouvrir** : permet d'ouvrir un fichier CSV de points enregistré précédemment.
 2. **Point suivant** : déplace le robot vers le point suivant de la liste affichée au point 6.
@@ -227,7 +238,9 @@ Cette page permet d'enregistrer des points et de naviguer le robot entre ceux-ci
 
 Cette page permet de traiter les données de la loadcell enregistrées précédemment dans des fichiers CSV. Elle permet de calculer la matrice d'inertie ainsi que les coefficients aérodynamiques. L'option de filtrer seulement les données est également disponible.
 
-<img width="647" height="347" alt="Page Processing" src="https://github.com/user-attachments/assets/a190f771-b332-4882-8482-bad37f82f13c" />
+<p align="center">
+<img width="647" alt="Page Processing" src="Photo/Processing.png" />
+</p>
 
 #### Paramètres
 
@@ -290,14 +303,18 @@ Sous Windows :
  
 Tant que le robot n'est pas en mode **Remote Control**, l'application ne peut pas le piloter : la connexion échoue ou les commandes de mouvement sont refusées.
  Voici à quoi l'interface ressemble lorsque le robot est en mode Remot Control : 
- <img width="1000" height="600" alt="IMG_20261215_131434304" src="https://github.com/user-attachments/assets/2302cda8-2777-495b-987a-f92d98f00cf2" />
+ <p align="center">
+<img width="1000" alt="Interface du robot en mode Remote Control" src="Photo/Remote_Control.jpg" />
+</p>
 
 1. Sur le teach pendant, ouvrir le menu (☰, en haut à droite) puis **Paramètres** → **Système** → **Remote Control**, et cliquer sur **Activer** (à faire une seule fois, l'option reste activée).
 2. Revenir à l'écran principal, puis cliquer sur l'**icône de profil en haut à droite** et choisir **Remote Control** (au lieu de *Local*).
 3. Vérifier que l'indicateur en haut à droite affiche bien **Remote Control** avant de lancer l'application.
 
 Voir tutoriel au besoin : [UR5 Remote Control](https://robodk.com/doc/fr/Robots-Universal-Robots-Comment-autoriser-contr%C3%B4le-distance-URe.html)
+<p align="center">
    <img width="616" height="296" alt="image" src="https://github.com/user-attachments/assets/c6eb2c83-4176-40e3-ae30-de83c2ad9738" />
+</p>
 
 Une fois le robot en mode Remote :
  
@@ -326,8 +343,9 @@ Le robot bouge pendant la calibration. Le modèle ne doit **pas** être install�
 4. Lancer la séquence de calibration avec le modèle.
 
    Voici à quoi devrait ressembler l'interface une fois calibré :
-<img width="958" height="539" alt="Capture d’écran 2026-12-11 100705" src="https://github.com/user-attachments/assets/371d8f05-00bc-4970-abfb-21c681e996a3" />
-
+<p align="center">
+<img width="958" alt="Interface Loadcell après calibration" src="Photo/Lodacell_calibré.png" />
+</p>
 ---
 
 ## Prise de mesures
@@ -336,7 +354,9 @@ Une fois la calibration terminée, le système est prêt pour les mesures : iner
  
 Les valeurs enregistrées par le fichier CSV sont selon le référentiel de base du robot :
 
- <img width="281" height="373" alt="image" src="https://github.com/user-attachments/assets/ea0ca33f-a012-415e-923b-d267ac0b2642" />
+<p align="center">
+<img width="281" alt="Référentiel de base du robot" src="Photo/R%C3%A9f%C3%A9rentiel.png" />
+</p>
 
 Le référentiel du TCP est aligné avec celui de la loadcell. Il est situé automatiquement au centre de masse après la calibration et est rotationné de +pi/2 autour de Z (Y à ggauche, X avant et Z Haut). 
 
