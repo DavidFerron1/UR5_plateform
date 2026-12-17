@@ -303,15 +303,15 @@ Sous Windows :
  
 Tant que le robot n'est pas en mode **Remote Control**, l'application ne peut pas le piloter : la connexion échoue ou les commandes de mouvement sont refusées.
  Voici à quoi l'interface ressemble lorsque le robot est en mode Remot Control : 
+<p align="center">
+<img width="1000" alt="Interface du robot en mode Remote Control" src="Photo/Remote_Control.jpg" />
+</p>
 
 1. Sur le teach pendant, ouvrir le menu (☰, en haut à droite) puis **Paramètres** → **Système** → **Remote Control**, et cliquer sur **Activer** (à faire une seule fois, l'option reste activée).
 2. Revenir à l'écran principal, puis cliquer sur l'**icône de profil en haut à droite** et choisir **Remote Control** (au lieu de *Local*).
 3. Vérifier que l'indicateur en haut à droite affiche bien **Remote Control** avant de lancer l'application.
 
 Voir tutoriel au besoin : [UR5 Remote Control](https://robodk.com/doc/fr/Robots-Universal-Robots-Comment-autoriser-contr%C3%B4le-distance-URe.html)
-<p align="center">
-   <img width="616" height="296" alt="image" src="https://github.com/user-attachments/assets/c6eb2c83-4176-40e3-ae30-de83c2ad9738" />
-</p>
 
 Une fois le robot en mode Remote :
  
