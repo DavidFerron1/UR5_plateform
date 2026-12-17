@@ -10,14 +10,38 @@ Interface Python (PyQt6) pour piloter un robot **UR5** et acquérir les forces e
 
 ## Table des matières
 
+## Table des matières
+
 1. [Consignes de sécurité](#consignes-de-sécurité)
 2. [Installation du logiciel](#installation-du-logiciel)
+   - [Prérequis](#prérequis)
+   - [1. Installer uv](#1-installer-uv)
+   - [2. Récupérer le fichier `.whl`](#2-récupérer-le-fichier-whl)
+   - [3. Installer le programme](#3-installer-le-programme)
+   - [4. Lancer le programme](#4-lancer-le-programme)
 3. [Description de l'interface graphique](#description-de-linterface-graphique)
+   - [Connexion](#connexion)
+   - [Jog](#jog)
+   - [Loadcell](#loadcell)
+   - [Teach TCP](#teach-tcp)
+   - [Trajectory](#trajectory)
+   - [Processing](#processing)
 4. [Guide de démarrage de la plateforme](#guide-de-démarrage-de-la-plateforme)
+   - [1. Configurer l'adresse IP de l'ordinateur](#1-configurer-ladresse-ip-de-lordinateur)
+   - [2. Branchement](#2-branchement)
+   - [3. Démarrage du UR5](#3-démarrage-du-ur5)
+   - [3.1. Mettre le robot en mode Remote](#31-mettre-le-robot-en-mode-remote-sil-ne-lest-pas-déjà)
+   - [4. Lancer l'application](#4-lancer-lapplication)
+   - [5. Calibration à vide](#5-calibration-à-vide)
+   - [6. Calibration avec le modèle](#6-calibration-avec-le-modèle)
 5. [Prise de mesures](#prise-de-mesures)
+   - [Enregistrement des données](#enregistrement-des-données)
+   - [Mesure d'inertie](#mesure-dinertie)
+   - [Mesures de tangage, de lacet et de roulis](#mesures-de-tangage-de-lacet-et-de-roulis)
 6. [Traitement des mesures](#traitement-des-mesures)
 7. [Mise à jour et désinstallation](#mise-à-jour-et-désinstallation)
 8. [Dépannage](#dépannage)
+9. [Auteur](#auteur)
 
 ---
 
