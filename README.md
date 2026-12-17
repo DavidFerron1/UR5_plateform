@@ -294,6 +294,9 @@ Sous Windows :
 2. Appuyer sur le bouton en bas à gauche de l'écran, puis terminer l'initialisation du robot en appuyant sur **ON** et puis sur **START**.
 
 Voici à quoi doit ressemblé l'interface une fois le robot correctement démarré :
+<p align="center">
+<img width="1000" alt="Interface du robot en mode Remote Control" src="Photo/Démarrage_robot.jpg" />
+</p>
 
 4. Dans un terminal, vérifier la communication :
 
