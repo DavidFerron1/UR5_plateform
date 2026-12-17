@@ -136,7 +136,7 @@ Voici une description détaillée de ce que chaque page permet de faire.
 
 La page de connexion sert uniquement à entrer l'adresse IP du robot et à s'y connecter en appuyant sur le bouton **Se connecter**.
 
-<img width="956" height="535" alt="image" src="https://github.com/user-attachments/assets/1f68ce5d-4972-4646-af16-317558b8cd00" />
+<img width="956" alt="Page Connexion" src="Photo/Connexion.png" />
 
 > **Note :** Si la connexion avec le robot est perdue, vous serez automatiquement redirigé vers cette page afin de tenter de vous reconnecter.
 
