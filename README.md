@@ -172,6 +172,54 @@ Cette page permet de visualiser les forces et moments, de calibrer la loadcell, 
 > **Important :** démarrez toujours l'enregistrement des données avant de lancer une séquence. Pour les mesures de tangage, de roulis et de lacet, démarrez également la soufflerie.
 13. **Graphique en direct** : permet d'afficher les données en temps réel sous forme de graphique. Vous pouvez afficher ou masquer chaque courbe à l'aide des cases à cocher situées à gauche, dans l'onglet **Live data**.
 
+### Teach TCP
+
+Cette page permet d'ajouter un nouveau TCP en entrant manuellement sa position `x, y, z` et son orientation `rx, ry, rz`. Le nouveau point est un décalage par rapport au TCP par défaut du robot, qui correspond au bout de l'effecteur.
+
+<img width="663" height="371" alt="Page Teach TCP" src="https://github.com/user-attachments/assets/0244d721-05b5-40c0-b27c-0f6a469b03b1" />
+
+1. **Saisie du TCP** : permet d'entrer la position `x, y, z` et l'orientation `rx, ry, rz` du nouveau TCP. Le décalage est défini par rapport au repère TCP par défaut du robot, situé au centre de l'effecteur.
+2. **Ajouter** : ajoute le TCP entré au point 1.
+3. **Enregistrer** : permet d'enregistrer vos TCP dans un fichier CSV.
+4. **Charger** : permet de charger un TCP enregistré précédemment dans un fichier CSV.
+
+### Trajectory
+
+Cette page permet d'enregistrer des points et de naviguer le robot entre ceux-ci.
+
+<img width="661" height="376" alt="Page Trajectory" src="https://github.com/user-attachments/assets/867fe262-dff0-40b8-b42f-86510b420424" />
+
+1. **Ouvrir** : permet d'ouvrir un fichier CSV de points enregistré précédemment.
+2. **Point suivant** : déplace le robot vers le point suivant de la liste affichée au point 6.
+3. **Ajouter un point** : ajoute à la liste la position actuelle du TCP du robot.
+4. **Enregistrer** : permet d'enregistrer dans un fichier CSV la liste de points actuellement chargée (point 6).
+5. **Vitesse de déplacement** : permet de modifier la vitesse de déplacement du robot.
+    - Ce type de mouvement s'effectue en mode joints : la vitesse entrée ici limite l'articulation qui bouge le plus rapidement à la vitesse spécifiée.
+    - **Important :** appuyez sur le bouton **Appliquer** après avoir modifié la vitesse.
+6. **Liste de points** : affiche la liste des points ainsi que le point actuellement occupé par le robot.
+
+
+### Processing
+
+Cette page permet de traiter les données de la loadcell enregistrées précédemment dans des fichiers CSV. Elle permet de calculer la matrice d'inertie ainsi que les coefficients aérodynamiques. L'option de filtrer seulement les données est également disponible.
+
+<img width="647" height="347" alt="Page Processing" src="https://github.com/user-attachments/assets/a190f771-b332-4882-8482-bad37f82f13c" />
+
+#### Paramètres
+
+1. **Fichier** : sélectionne le fichier CSV enregistré.
+2. **Vitesse du vent** : vitesse du vent lors des mesures.
+3. **Masse volumique de l'air** : masse volumique de l'air lors des tests.
+4. **Surface alaire** : surface alaire du modèle utilisé.
+5. **Corde moyenne** : corde moyenne du modèle utilisé.
+6. **Envergure** : envergure du modèle utilisé.
+> **Note :** les points 2 à 6 influencent seulement le calcul des coefficients aérodynamiques.
+
+7. **Confirmer** : confirme les modifications avant de traiter le fichier CSV.
+8. **Matrice d'inertie** : calcule la matrice d'inertie à partir du fichier généré par la mesure automatisée d'inertie. Voir la section [Mesure d'inertie](#mesure-dinertie) pour plus de détails.
+9. **Coefficients aérodynamiques** : calcule les coefficients aérodynamiques du modèle à partir du fichier généré par les mesures automatisées de tangage, de lacet et de roulis. Voir la section [Mesures de tangage, de lacet et de roulis](#mesures-de-tangage-de-lacet-et-de-roulis) pour plus de détails.
+10. **Filtrage seul** : génère un nouveau fichier CSV contenant les données de la loadcell filtrées. Voir la section [Traitement des mesures](#traitement-des-mesures) pour plus de détails.
+
 ---
 
 ## Guide de démarrage de la plateforme
