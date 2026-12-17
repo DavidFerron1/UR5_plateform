@@ -303,9 +303,6 @@ Sous Windows :
  
 Tant que le robot n'est pas en mode **Remote Control**, l'application ne peut pas le piloter : la connexion échoue ou les commandes de mouvement sont refusées.
  Voici à quoi l'interface ressemble lorsque le robot est en mode Remot Control : 
- <p align="center">
-<img width="1000" alt="Interface du robot en mode Remote Control" src="Photo/Remote_Control.jpg" />
-</p>
 
 1. Sur le teach pendant, ouvrir le menu (☰, en haut à droite) puis **Paramètres** → **Système** → **Remote Control**, et cliquer sur **Activer** (à faire une seule fois, l'option reste activée).
 2. Revenir à l'écran principal, puis cliquer sur l'**icône de profil en haut à droite** et choisir **Remote Control** (au lieu de *Local*).
