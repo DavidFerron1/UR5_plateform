@@ -2,16 +2,15 @@
 
 from PyQt6.QtCore import QThread
 from PyQt6.QtCore import pyqtSignal
-from config import CUTOFF_HZ
-from config import FS_LOADCELL
-from config import LOADCELL_BUFSIZ
+from .config import CUTOFF_HZ
+from .config import FS_LOADCELL
+from .config import LOADCELL_BUFSIZ
 from scipy.signal import butter
 from scipy.signal import sosfiltfilt
 from socket import AF_INET
 from socket import SOCK_STREAM
 from socket import socket
 import struct
-
 
 # --- FONCTIONS MATHÉMATIQUES ---
 

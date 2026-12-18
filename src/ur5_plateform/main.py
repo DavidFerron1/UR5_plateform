@@ -1,7 +1,7 @@
 """Point d'entrée : python main.py"""
 
 from PyQt6.QtWidgets import QApplication
-from ui.main_window import MainWindow
+from .ui.main_window import MainWindow
 import sys
 
 

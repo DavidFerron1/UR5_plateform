@@ -15,8 +15,8 @@ from matplotlib.figure import Figure
 from scipy.signal import butter, sosfiltfilt, savgol_filter
 from scipy.spatial.transform import Rotation
 
-from graphiques_inertie import tracer_graphiques_inertie
-from graphiques_aero import tracer_graphiques_aero
+from .graphiques_inertie import tracer_graphiques_inertie
+from .graphiques_aero import tracer_graphiques_aero
 
 # ============================================================
 # OUTILS COMMUNS

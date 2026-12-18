@@ -14,12 +14,11 @@ from PyQt6.QtWidgets import QMessageBox
 from PyQt6.QtWidgets import QPushButton
 from PyQt6.QtWidgets import QVBoxLayout
 from PyQt6.QtWidgets import QWidget
-from config import CHANNELS
-from config import LOADCELL_HOST_DEFAULT
-from config import LOADCELL_PORT_DEFAULT
+from ..config import CHANNELS
+from ..config import LOADCELL_HOST_DEFAULT
+from ..config import LOADCELL_PORT_DEFAULT
 import math
 import pyqtgraph as pg
-
 
 # --- PAGE LOAD CELL ---
 

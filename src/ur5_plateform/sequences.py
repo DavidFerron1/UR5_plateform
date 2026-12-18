@@ -3,14 +3,14 @@
 from PyQt6.QtCore import QThread
 from PyQt6.QtCore import pyqtSignal
 from PyQt6.QtCore import pyqtSlot
-from calibration import estimer_biais_et_gravite
-from config import ACCELERATION
-from config import Calibration_point
-from config import DEFAULT_CALIBRATION_JOINT_SPEED_DEG_S
-from config import Inertia_point
-from config import POSITION_MESURE
+from .calibration import estimer_biais_et_gravite
+from .config import ACCELERATION
+from .config import Calibration_point
+from .config import DEFAULT_CALIBRATION_JOINT_SPEED_DEG_S
+from .config import Inertia_point
+from .config import POSITION_MESURE
 from scipy.spatial.transform import Rotation as R
-import config
+from . import config
 import math
 import numpy as np
 
@@ -71,7 +71,9 @@ class AeroMesure(QThread):
 
     def run(self):
         axe = self.type - 1  # type 1, 2, 3 -> Rx, Ry, Rz
-        for point in points_balayage(axe, config.AERO_START, config.AERO_STOP, config.AERO_STEP):
+        for point in points_balayage(
+            axe, config.AERO_START, config.AERO_STOP, config.AERO_STEP
+        ):
             if self.isInterruptionRequested():
                 return
             with self.lock:
@@ -145,7 +147,9 @@ class LoadcellTare(QThread):
             self.LoadCell_Data.append(self._last_reading)
             self.TCP_horientation.append(self._last_tcp[3:])
 
-        config.R_LC_TO_TCP = self.calc_R_LC_TO_TCP(self.LoadCell_Data, self.TCP_horientation)
+        config.R_LC_TO_TCP = self.calc_R_LC_TO_TCP(
+            self.LoadCell_Data, self.TCP_horientation
+        )
         print(config.R_LC_TO_TCP)
         self.b_f, self.w, self.b_t, self.r = estimer_biais_et_gravite(
             self.LoadCell_Data, self.TCP_horientation

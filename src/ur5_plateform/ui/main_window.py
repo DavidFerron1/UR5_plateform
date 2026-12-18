@@ -10,31 +10,30 @@ from PyQt6.QtWidgets import QStackedWidget
 from PyQt6.QtWidgets import QStatusBar
 from PyQt6.QtWidgets import QVBoxLayout
 from PyQt6.QtWidgets import QWidget
-from calibration_dialog import CalibrationParametersDialog
-from calibration_dialog import CalibrationSettings
-from config import DECCELERATION
-from config import JOINT_LIMITS_RAD
-from loadcell import LoadcellWorker
-from robot_workers import ActionWorker
-from robot_workers import ConnectWorker
-from robot_workers import RTDEReceiveWorker
+from .calibration_dialog import CalibrationParametersDialog
+from .calibration_dialog import CalibrationSettings
+from ..config import DECCELERATION
+from ..config import JOINT_LIMITS_RAD
+from ..loadcell import LoadcellWorker
+from ..robot_workers import ActionWorker
+from ..robot_workers import ConnectWorker
+from ..robot_workers import RTDEReceiveWorker
 from scipy.spatial.transform import Rotation as R
-from sequences import AeroMesure
-from sequences import InertiaMesure
-from sequences import LoadcellTare
-from ui.analyse_page import PageAnalyse
-from ui.connection_page import ConnectionPage
-from ui.header import HeaderBar
-from ui.jog_page import JogPage
-from ui.loadcell_page import LoadcellPage
-from ui.teach_tcp_page import TeachTCPPage
-from ui.trajectory_page import SuiviTrajectoire
-import config
+from ..sequences import AeroMesure
+from ..sequences import InertiaMesure
+from ..sequences import LoadcellTare
+from .analyse_page import PageAnalyse
+from .connection_page import ConnectionPage
+from .header import HeaderBar
+from .jog_page import JogPage
+from .loadcell_page import LoadcellPage
+from .teach_tcp_page import TeachTCPPage
+from .trajectory_page import SuiviTrajectoire
+from .. import config
 import csv
 import numpy as np
 import threading
 import time
-
 
 # --- FENÊTRE PRINCIPALE ---
 

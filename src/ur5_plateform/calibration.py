@@ -1,7 +1,7 @@
 """Estimation des biais, de la gravité et du centre de masse."""
 
 from scipy.spatial.transform import Rotation as R
-import config
+from . import config
 import numpy as np
 
 

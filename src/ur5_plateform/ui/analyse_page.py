@@ -13,11 +13,11 @@ from PyQt6.QtWidgets import QPushButton
 from PyQt6.QtWidgets import QTextEdit
 from PyQt6.QtWidgets import QVBoxLayout
 from PyQt6.QtWidgets import QWidget
-from analyses import analyse_aero
-from analyses import analyse_inertie
-from analyses import analyse_loadcell
+from ..analyses import analyse_aero
+from ..analyses import analyse_inertie
+from ..analyses import analyse_loadcell
 from pathlib import Path
-import config
+from .. import config
 import traceback
 
 
@@ -36,7 +36,15 @@ class AnalyseThread(QThread):
     def run(self):
         try:
             dossier = str(Path(self.chemin_csv).parent)
-            self.fonction(self.chemin_csv, dossier, config.V_VENT, config.RHO, config.S_REF, config.C_REF, config.B_REF)
+            self.fonction(
+                self.chemin_csv,
+                dossier,
+                config.V_VENT,
+                config.RHO,
+                config.S_REF,
+                config.C_REF,
+                config.B_REF,
+            )
             self.termine.emit(
                 f"{self.nom} terminée. Graphiques enregistrés dans : {dossier}"
             )
@@ -130,7 +138,6 @@ class PageAnalyse(QWidget):
     # ------------------------------------------------------------------
     def confirmer_parametres(self):
         """Valide les champs puis met à jour les variables globales du fichier."""
-
 
         valeurs = {}
         for nom, champ in self.champs_param.items():

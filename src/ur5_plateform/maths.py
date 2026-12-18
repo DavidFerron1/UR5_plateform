@@ -1,8 +1,8 @@
 """Cinématique du UR5 et conversions de rotations."""
 
-from config import UR5_DH_A
-from config import UR5_DH_ALPHA
-from config import UR5_DH_D
+from .config import UR5_DH_A
+from .config import UR5_DH_ALPHA
+from .config import UR5_DH_D
 from scipy.spatial.transform import Rotation as R
 import numpy as np
 

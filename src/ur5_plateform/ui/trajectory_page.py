@@ -14,7 +14,7 @@ from PyQt6.QtWidgets import QTableWidget
 from PyQt6.QtWidgets import QTableWidgetItem
 from PyQt6.QtWidgets import QVBoxLayout
 from PyQt6.QtWidgets import QWidget
-from config import ACCELERATION
+from ..config import ACCELERATION
 import csv
 import numpy as np
 
