@@ -64,6 +64,9 @@ Interface Python (PyQt6) pour piloter un robot **UR5** et acquérir les forces e
 
 ### 1. Installer uv
 
+
+Il est également possible d'executer le programme sans uv. Pour se faire vous devrez télécharger tous le dossier ur5-plateforme et exécuter le fichier main.py. Installer les librairie nécessaire. **Important** La version de python compatible avec le code est 3.12, car le RTDE(Client python de communication avec le robot UR5) ne fonctionne que sur cette version. 
+
 **Windows (PowerShell)** :
 
 ```powershell
